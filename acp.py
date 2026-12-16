@@ -1,68 +1,46 @@
-# Workshop Participant Greeting
-# Import necessary libraries
-from tkinter import *
-from datetime import date
- 
-# PART 1: Create the main window
-root = Tk()
-root.title("Workshop Participant Greeting")
-root.geometry("400x300")
- 
-# PART 2: Create the heading label
-heading = Label(
-    text="Workshop Welcome Desk",
-    fg="white",
-    bg="#072F5F",
-    height=1,
-    width=300
-)
- 
-# PART 3: Create a label and Entry widget
-name_label = Label(
-    text="Participant Name",
-    bg="#3895D3"
-)
-name_entry = Entry()
- 
-# PART 4: Create the display function
-def display_welcome():
-    # Read the participant's name from the Entry widget
-    name = name_entry.get()
- 
-    # Clear the previous message
-    text_box.delete(1.0, END)
- 
-    # Create the multi-line welcome message
-    greeting = "Hello " + name + "!\n"
-    message = "Welcome to the workshop.\n"
-    workshop_date = "Date: " + str(date.today())
- 
-    # Insert the message into the Text widget
-    text_box.insert(END, greeting)
-    text_box.insert(END, message)
-    text_box.insert(END, workshop_date)
- 
-# PART 5: Create the Text widget
-text_box = Text(
-    height=4,
-    width=40
-)
- 
-# PART 6: Create the button and connect its command
-welcome_button = Button(
-    text="Check In",
-    command=display_welcome,
-    height=1,
-    bg="#1261A0",
-    fg="white"
-)
- 
-# PART 7: Arrange the widgets
-heading.pack()
-name_label.pack(pady=10)
-name_entry.pack()
-welcome_button.pack(pady=10)
-text_box.pack()
- 
-# PART 8: Start the Tkinter event loop
-root.mainloop()
+import math
+import random
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((800, 500))
+pygame.display.set_caption("Add more Sprites")
+background = pygame.image.load("background.png")
+playerImg = pygame.image.load("player.png")
+enemyImg = pygame.image.load("enemy.png")
+font = pygame.font.Font("freesansbold.ttf", 32)
+
+# Player
+playerX = 370
+playerY = 380
+playerX_change = 0
+playerY_change = 0
+score = 0
+
+# TODO 1: make 7 enemies. Create num_of_enemies = 7 and two empty lists, enemyX and enemyY.
+# Then use a for loop to add a random x (0 to 736) and a random y (50 to 400) for each enemy.
+
+
+# TODO 2: write def isCollision(x1, y1, x2, y2) that returns True when the distance between
+# the two sprites is less than 40. Use math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2).
+
+
+running = True
+while running:
+    screen.blit(background, (0, 0))
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        # TODO 3: on KEYDOWN set playerX_change / playerY_change to -5 or 5 for the arrow keys.
+        # On KEYUP set both changes back to 0.
+
+    # TODO 4: add the changes to playerX and playerY, then keep the player inside the window.
+    # (x from 0 to 736, y from 0 to 436)
+
+    # TODO 5: loop over all the enemies. If the player collides with an enemy, add 1 to score and
+    # move that enemy to a new random position. Then draw the enemy with screen.blit(enemyImg, (x, y)).
+
+    screen.blit(playerImg, (playerX, playerY))
+    screen.blit(font.render("Score : " + str(score), True, (255, 255, 255)), (10, 10))
+    pygame.display.update()
