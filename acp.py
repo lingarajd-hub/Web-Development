@@ -1,46 +1,147 @@
-import math
-import random
-import pygame
-
-pygame.init()
-screen = pygame.display.set_mode((800, 500))
-pygame.display.set_caption("Add more Sprites")
-background = pygame.image.load("background.png")
-playerImg = pygame.image.load("player.png")
-enemyImg = pygame.image.load("enemy.png")
-font = pygame.font.Font("freesansbold.ttf", 32)
-
-# Player
-playerX = 370
-playerY = 380
-playerX_change = 0
-playerY_change = 0
-score = 0
-
-# TODO 1: make 7 enemies. Create num_of_enemies = 7 and two empty lists, enemyX and enemyY.
-# Then use a for loop to add a random x (0 to 736) and a random y (50 to 400) for each enemy.
-
-
-# TODO 2: write def isCollision(x1, y1, x2, y2) that returns True when the distance between
-# the two sprites is less than 40. Use math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2).
-
-
-running = True
-while running:
-    screen.blit(background, (0, 0))
-
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        # TODO 3: on KEYDOWN set playerX_change / playerY_change to -5 or 5 for the arrow keys.
-        # On KEYUP set both changes back to 0.
-
-    # TODO 4: add the changes to playerX and playerY, then keep the player inside the window.
-    # (x from 0 to 736, y from 0 to 436)
-
-    # TODO 5: loop over all the enemies. If the player collides with an enemy, add 1 to score and
-    # move that enemy to a new random position. Then draw the enemy with screen.blit(enemyImg, (x, y)).
-
-    screen.blit(playerImg, (playerX, playerY))
-    screen.blit(font.render("Score : " + str(score), True, (255, 255, 255)), (10, 10))
-    pygame.display.update()
+# ATM PIN Setup Interface
+# Import necessary libraries
+from tkinter import *
+ 
+# Create Window
+root = Tk()
+root.title("ATM PIN Setup Interface")
+root.geometry("400x500")
+ 
+# Create a frame to organize account details
+details_frame = Frame(
+    master=root,
+    height=150,
+    width=360,
+    bg="#d0efff"
+)
+ 
+# Add labels
+name_label = Label(
+    details_frame,
+    text="Account Name",
+    bg="#3895D3",
+    fg="white",
+    width=14
+)
+ 
+pin_label = Label(
+    details_frame,
+    text="Create PIN",
+    bg="#3895D3",
+    fg="white",
+    width=14
+)
+ 
+# Create entry widgets
+name_entry = Entry(details_frame)
+ 
+# show="*" hides the entered PIN
+pin_entry = Entry(details_frame, show="*")
+ 
+ 
+# Function to confirm the PIN setup
+def confirm_pin():
+    # Read input from the Entry widgets
+    account_name = name_entry.get()
+    pin = pin_entry.get()
+ 
+    # Clear the previous message
+    message_box.delete(1.0, END)
+ 
+    # Check whether all details are entered
+    if account_name == "" or pin == "":
+        message_box.insert(
+            END,
+            "Please enter the account name and PIN."
+        )
+    else:
+        message = (
+            "Hello " + account_name +
+            "\nYour ATM PIN has been set successfully."
+        )
+        message_box.insert(END, message)
+ 
+ 
+# Create a frame for the number-pad cells
+keypad_frame = Frame(
+    master=root,
+    relief=SUNKEN,
+    borderwidth=2
+)
+ 
+# Number-pad values
+numbers = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+    ["Clear", 0, "Enter"]
+]
+ 
+# Build the number-pad grid
+for i in range(4):
+    keypad_frame.rowconfigure(i, weight=1, minsize=40)
+ 
+    for j in range(3):
+        keypad_frame.columnconfigure(j, weight=1, minsize=70)
+ 
+        # Create a bordered cell
+        cell = Frame(
+            master=keypad_frame,
+            relief=RAISED,
+            borderwidth=1
+        )
+ 
+        cell.grid(
+            row=i,
+            column=j,
+            sticky="nsew"
+        )
+ 
+        # Display the number inside the cell
+        number_label = Label(
+            master=cell,
+            text=numbers[i][j],
+            bg="#d0efff"
+        )
+ 
+        number_label.pack(
+            padx=8,
+            pady=8
+        )
+ 
+ 
+# Create confirmation button
+confirm_button = Button(
+    root,
+    text="Set ATM PIN",
+    command=confirm_pin,
+    bg="red",
+    fg="white"
+)
+ 
+# Create text widget to display the result
+message_box = Text(
+    root,
+    height=5,
+    width=42,
+    bg="#BEBEBE",
+    fg="black"
+)
+ 
+# Position widgets exactly using place()
+details_frame.place(x=20, y=10)
+ 
+name_label.place(x=15, y=25)
+name_entry.place(x=155, y=25)
+ 
+pin_label.place(x=15, y=85)
+pin_entry.place(x=155, y=85)
+ 
+keypad_frame.place(x=85, y=180)
+ 
+confirm_button.place(x=145, y=370)
+ 
+message_box.place(x=25, y=410)
+ 
+# Start the GUI event loop
+root.mainloop()
