@@ -1,20 +1,59 @@
-# PART 1: Show the people that took the test 
-items = ["rex"]
-score_count = [92 ,93 ,86 ,95 ,83]
+from tkinter import *
+from tkinter.filedialog import askopenfilename, asksaveasfilename
 
-# PART 2: Pair people with score counts into a dictionary
-inventory = {item: count for item, count in zip(items, score_count)}
-print("all marks:", all)
+# Setup Root Window
+window = Tk()
+window.title("Codingal's Text Editor")
+window.geometry("600x500")
+window.rowconfigure(0, minsize=800, weight=1)
+window.columnconfigure(1, minsize=800, weight=1)
 
-# PART 3: Show only the top 3 people with the highest score
-score_count__items = [item for item in items if inventory[item] < 86]
-print("Top 3 Scores:", score_count)
+# Function to Open a file
+def open_file():
+    """Open a file for editing."""
+    filepath = askopenfilename(
+        filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")]
+    )
+    if not filepath:
+        return
+    txt_edit.delete(1.0, END)
+    # if a file is opened then display the contents of the file
+    with open(filepath, "r") as input_file:
+        # Read contents of the input file
+        text = input_file.read()
+        # Insert contents of the file in the editer box
+        txt_edit.insert(END, text)
+        input_file.close()
+    window.title(f"Codingal's Text Editor - {filepath}")
 
-# PART 4: Ask the computer who has the highest score
-chosen_item = input("What is the highest score? ")
+# Function to Save a file
+def save_file():
+    # Save the current file as a new file
+    filepath = asksaveasfilename(
+        defaultextension="txt",
+        filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")],
+    )
+    if not filepath:
+        return
+    with open(filepath, "w") as output_file:
+        # Read the edited content and update in the output file
+        text = txt_edit.get(1.0, END)
+        output_file.write(text)
+    window.title(f"Codingal's Text Editor - {filepath}")
 
-# PART 5: Ask the computer who has the lowest score
-chosen_item = input("What is the lowest score? ")
+# Add widgets in the application
+txt_edit = Text(window)
+fr_buttons = Frame(window, relief=RAISED, bd=2)
+btn_open = Button(fr_buttons, text="Open", command=open_file)
+btn_save = Button(fr_buttons, text="Open", command=open_file)
+btn_open = Button(fr_buttons, text="Save As...",
+command=save_file)
 
-# PART 6: Show the computer the highest and lowest scores
-prices = [92, 93, 86, 95, 83]
+btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+btn_save.grid(row=1, column=0, sticky="ew", padx=5,)
+
+fr_buttons.grid(row=0, column=0, sticky="ns")
+txt_edit.grid(row=0, column=1, sticky="nsew")
+
+# Start the GUI event loop
+window.mainloop()
